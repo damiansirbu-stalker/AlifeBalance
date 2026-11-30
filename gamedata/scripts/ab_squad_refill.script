@@ -44,8 +44,13 @@ local function _start_pass()
     return total > 0
 end
 
+-- Held by another script: scripted (scripted_target, condlist, random targets) or a task target (task_squads, current_target, bounty, hostage).
+local function _is_held(squad)
+    return xsquad.is_scripted(squad) or xsquad.is_task_target(squad)
+end
+
 -- Examine one squad: accumulate its offline body count into the cells, and mark it a candidate if below its declared minimum with a random pool.
--- Skips: gone, empty, permanent, companion.
+-- Skips: gone, empty, permanent, companion; a held squad still counts as bodies but never becomes a candidate.
 local function _collect_squad(squad_id)
     local squad = xobject.get_se(squad_id)
     if not xsquad.is_squad(squad) then return end
@@ -68,6 +73,7 @@ local function _collect_squad(squad_id)
     local nmin = xsmart.get_section_range(section)
     if nmin <= npc_count then return end
     if not get_section_pool(section) then return end
+    if _is_held(squad) then return end
     _candidates[#_candidates + 1] = { id = squad.id, level_id = level_id, bin = bin, cell = key }
 end
 
@@ -77,6 +83,7 @@ local function _add_member(squad_id, acc)
     local squad = xobject.get_se(squad_id)
     if not xsquad.is_squad(squad) then acc.gone = acc.gone + 1; return end
     if squad.online then acc.online = acc.online + 1; return end
+    if _is_held(squad) then acc.held = acc.held + 1; return end
     local npc_count = squad:npc_count()
     if npc_count == 0 then acc.gone = acc.gone + 1; return end
     local section = squad:section_name()
@@ -152,7 +159,7 @@ function start_drain()
     end
     if #work == 0 then return end
     local total = #work
-    local acc = { added = 0, gone = 0, online = 0, recovered = 0, no_smart = 0,
+    local acc = { added = 0, gone = 0, online = 0, held = 0, recovered = 0, no_smart = 0,
                   no_commander = 0, bad_lvid = 0, no_pool = 0, add_failed = 0 }
     local frames = 0
     local start_time = os_clock()
@@ -172,8 +179,8 @@ function start_drain()
         on_done = function()
             local elapsed_ms = (os_clock() - start_time) * 1000
             if acc.added > 0 then ab_smart_balance.add_refill_count(acc.added) end
-            log.info("[DRAIN] added=%d/%d gone=%d online=%d recovered=%d no_smart=%d no_commander=%d bad_lvid=%d no_pool=%d add_failed=%d [%d frames %.0fms]",
-                acc.added, total, acc.gone, acc.online, acc.recovered, acc.no_smart,
+            log.info("[DRAIN] added=%d/%d gone=%d online=%d held=%d recovered=%d no_smart=%d no_commander=%d bad_lvid=%d no_pool=%d add_failed=%d [%d frames %.0fms]",
+                acc.added, total, acc.gone, acc.online, acc.held, acc.recovered, acc.no_smart,
                 acc.no_commander, acc.bad_lvid, acc.no_pool, acc.add_failed, frames, elapsed_ms)
         end,
     })

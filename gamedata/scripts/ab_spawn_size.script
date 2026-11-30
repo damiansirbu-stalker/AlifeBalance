@@ -1,12 +1,15 @@
 --- ab_spawn_size: Spawn Size - deficit-proportional member draw for new squads
 
-local tostring, math_random, math_floor = tostring, math.random, math.floor
+local tostring, rawequal, math_random, math_floor = tostring, rawequal, math.random, math.floor
 local xlog, xsmart, xlevel, xprofiler = xlog, xsmart, xlevel, xprofiler
 
 local log = xlog.get_logger("AB.SIZE", { outfile = "alifebalance.log" })
 
 local _dbg = false
-local _base_create_npc
+local _base_create_npc, _base_try_respawn
+
+-- The smart whose try_respawn is running, consumed by its first create_npc (respawn_point_id path, smart_terrain.script:1720).
+local _respawn_smart
 
 local function _spawn_size_cfg()
     local mcm = ab_mcm and ab_mcm.cfg
@@ -52,8 +55,16 @@ local function _try_raise(squad, spawn_smart)
     end
 end
 
+local function _try_respawn(self)
+    _respawn_smart = self
+    _base_try_respawn(self)
+    _respawn_smart = nil
+end
+
 local function _create_npc(self, spawn_smart, pos, lvid, gvid)
     local result = _base_create_npc(self, spawn_smart, pos, lvid, gvid)
+    if not rawequal(spawn_smart, _respawn_smart) then return result end
+    _respawn_smart = nil
     local prof = xprofiler.new_if(_dbg):start()
     _try_raise(self, spawn_smart)
     prof:stop()
@@ -67,9 +78,14 @@ function set_debug(dbg)
 end
 
 function on_game_start()
-    if _base_create_npc then return end
     local squad_class = sim_squad_scripted and sim_squad_scripted.sim_squad_scripted
-    if not squad_class then return end
-    _base_create_npc = squad_class.create_npc
-    squad_class.create_npc = _create_npc
+    if squad_class and not _base_create_npc then
+        _base_create_npc = squad_class.create_npc
+        squad_class.create_npc = _create_npc
+    end
+    local smart_class = smart_terrain and smart_terrain.se_smart_terrain
+    if smart_class and not _base_try_respawn then
+        _base_try_respawn = smart_class.try_respawn
+        smart_class.try_respawn = _try_respawn
+    end
 end

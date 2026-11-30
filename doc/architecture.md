@@ -77,7 +77,8 @@ CTime deltas are built positionally (`date_time.cpp:118-140`, valid past 24h). T
 
 Function-level patch of `sim_squad_scripted:create_npc`. The body is byte-identical across vanilla unpacked, the demonized overlay, and ZCP's slot, so one wrap serves all installs.
 After the base draw, a squad whose faction's WORLD deficit exceeds the band is raised toward `min + strength * deficit * (max - min)` of its own `npc_in_squad` range via `add_squad_member`.
-Gates: local bin not OVER, area not crowded, `npc_random` present, no story id.
+Gates: a respawn, local bin not OVER, area not crowded, `npc_random` present, no story id.
+A respawn is the first `create_npc` on the smart whose `try_respawn` is running, held by a second function patch on `se_smart_terrain:try_respawn`. That is the only path that sets `respawn_point_id` (`smart_terrain.script:1720`), so a squad a script creates through `create_squad`, such as a task squad, keeps its size.
 World scope by design. A faction dented on one map spawns vanilla squads, and pacing covers the local hole.
 A Zone-wide collapse brings reinforcements at strength, so the spawn-side levers stack only in the total-massacre case. Verdicts are member-blind, so this lever cannot feed the sensor that drives it.
 ZCP's `adjust_squad_size` rescales the result after creation. The relative bias survives and the verdicts are unaffected.
@@ -86,7 +87,7 @@ ZCP's `adjust_squad_size` rescales the result after creation. The relative bias 
 
 Owns the staggered sweep, the mod's only squad walk. It snapshots via `xsquad.collect_squad_ids` and walks 50 squads per 60s timer, a pass over ~400 squads in ~8 minutes.
 The pass cadence is the controller's damping.
-Per offline squad: body count into its density cell. A squad below its section's declared `npc_in_squad` minimum with a `npc_random` pool becomes a candidate.
+Per offline squad: body count into its density cell. A squad below its section's declared `npc_in_squad` minimum with a `npc_random` pool becomes a candidate. Permanent and companion squads never do, and neither does a held squad: scripted (`xsquad.is_scripted`) or a task target (`xsquad.is_task_target`). A held squad still counts as bodies, and the drain re-checks it.
 At pass end, candidates gated by bin not OVER and area not crowded drain through xslice, 1 squad per frame, 1 member per squad per pass.
 Each add uses `add_squad_member` at the commander's position with `register_npc` and `setup_squad_and_group`, the vanilla member-add shape. Every state is re-verified fresh in the drain frame.
 Repairs stop at the declared minimum.
@@ -117,8 +118,9 @@ TICK (60s, CreateTimeEvent)
     refill drain: !OVER + !crowded -> xslice, +1 member/squad          [QUEUE/REFILL/DRAIN]
 
 SPAWN (engine)
-  try_respawn gates -> SIMBOARD:create_squad -> create_npc
-    -> ab_spawn_size wrap: world deficit past band? raise toward target [SIZE]
+  ab_spawn_size try_respawn wrap: hold the smart
+    try_respawn gates -> SIMBOARD:create_squad -> create_npc
+      -> ab_spawn_size create_npc wrap: held smart? consume; world deficit past band? raise toward target [SIZE]
   already_spawned[k].num += 1
 ```
 
@@ -128,7 +130,7 @@ All in-memory, reset on load.
 State: ab_smart_balance holds `_verdicts`, `_world`, `_last_actual`, `_delta_cache`, `_smart_stats`, `_advance_pending`, `_seen_squads`, `_stats`.
 ab_smart_recipe holds `_models`. ab_squad_refill holds `_sweep`, `_cells`, `_candidates`, `_pool_cache` (session-lifetime, LTX is static).
 Callbacks: `squad_on_npc_creation` (spawn trace), `on_option_change`, `load_state`, `actor_on_first_update`, `on_try_respawn` (debug trace), and the map-spot menu pair.
-One 60s timer, one xslice job (`ab_refill`), one function patch (`create_npc`, ab_spawn_size). Moved cooldowns persist in the engine's own save data.
+One 60s timer, one xslice job (`ab_refill`), two function patches in ab_spawn_size (`create_npc`, `try_respawn`). Moved cooldowns persist in the engine's own save data.
 
 ## Files
 
@@ -140,7 +142,7 @@ One 60s timer, one xslice job (`ab_refill`), one function patch (`create_npc`, a
 | `gamedata/scripts/ab_smart_balance.script` | Verdicts, world sums, pacing actuators, public `get_verdict` / `get_world_deficit` / `build_marker_label` / `show_smart_stats` |
 | `gamedata/scripts/ab_smart_recipe.script` | Slot capacity model, readers, `read_actual`, bin classification, budget eval, side-effect-free condlist walker |
 | `gamedata/scripts/ab_squad_refill.script` | Staggered sweep, density cells, `is_crowded`, refill drain |
-| `gamedata/scripts/ab_spawn_size.script` | `create_npc` wrap: world-deficit-proportional member draw |
+| `gamedata/scripts/ab_spawn_size.script` | `try_respawn` and `create_npc` wraps: world-deficit-proportional member draw for respawns |
 | `gamedata/scripts/ab_smart_map.script` | PDA marker render-state, right-click menu |
 | `gamedata/scripts/ab_test.script` | Console probes + flow test + staged synthetic-massacre system test |
 | `gamedata/configs/text/eng/ui_st_mcm_ab.xml` | MCM strings (English) |
@@ -183,4 +185,5 @@ All debug logging noops at WARN. Counters are plain field writes.
 | Mod | Interaction |
 |-----|-------------|
 | Vanilla `try_respawn` | Both directions move `last_respawn_update`. Capacity and budget eval mirror the engine's per-recipe selection |
-| Mods patching `create_npc` | ab_spawn_size wraps at `on_game_start`. Fn-patches compose, and a full-file override that wins MO2 still composes, so the wrap applies to the winning body |
+| Mods patching `create_npc` or `try_respawn` | ab_spawn_size wraps both at `on_game_start`. Fn-patches compose, and a full-file override that wins MO2 (ZCP, BAO) still composes, so the wraps apply to the winning bodies. A later full replacement of `try_respawn` (the debug launcher's stop-respawns toggle) drops the hold, and Spawn Size stops raising |
+| Task mods | A squad a task spawns through `create_squad` keeps its size, and a scripted or task-target squad is never refilled |
