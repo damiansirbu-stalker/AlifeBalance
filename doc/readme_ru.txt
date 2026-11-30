@@ -1,4 +1,4 @@
-Версия: 1.1.5-snapshot (xlibs 1.9.0, demonized latest)
+Версия: 1.1.5-snapshot (xlibs 1.10.1, demonized latest)
 Changelog: https://github.com/damiansirbu-stalker/AlifeBalance/blob/main/doc/changelog
 Health: https://damiansirbu-stalker.github.io/AlifeBalance/health/
 JitProfiler: https://damiansirbu-stalker.github.io/AlifeBalance/jitprofiler/
@@ -115,6 +115,11 @@ Anomaly 1.5.3
 Modded exes: themrdemonized 20250908 или новее, либо AOEngine v0.5.2 или новее. Полный набор возможностей требует последней сборки demonized. Возможность, которой нужна более новая сборка, неактивна или работает в урезанном виде на старых exe.
 xlibs 1.9.0 или новее (https://www.moddb.com/mods/stalker-anomaly/addons/xlibs-1001)
 MCM
+
+Проверка обновлений:
+При первой загрузке сохранения после каждого запуска игры мод во время экрана загрузки спрашивает GitHub, вышел ли новый релиз. Нужен xlibs 1.10.1 или новее.
+Новая версия показывается внизу его страницы MCM и в сообщении КПК раз в день. Кнопка «Проверить обновление» во вкладке Разработка проверяет сразу, когда захотите.
+GitHub видит ваш IP-адрес и названия модов, которые он проверяет. Каждый запрос несёт только название мода и слово xlibs, без данных сохранения, настроек и имени игрока.
 
 Совместимость:
 Зависит только от xlibs. Установка и удаление посреди сохранения работают. Проверено: Anomaly 1.5.3, GAMMA, EFP, Zona, Forgotten Zone.
