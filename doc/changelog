@@ -1,21 +1,20 @@
 1.1.5-snapshot
-  Task mod compatibility, a squad refill crash fix, an update check and Log levels
-    Squad Refill no longer stops the game when X-Ray hands a dead squad's id to another object mid-pass.
-    The mod looks for a newer version on each launch and names it at the foot of the MCM page, with moddb.
-
-  Squad Refill
-    - Fixed a rare crash when X-Ray gave a wiped squad's id to another object before the refill reached it. The refill now checks the object is still a squad.
-    - Changed Squad Refill to skip a squad a quest, task or other mod holds. That squad keeps the members it spawned with.
+  Task mod compatibility, a safer Squad Refill and an update check
+    The mod checks for a newer version on each launch and names it at the foot of the MCM page and in a daily PDA message, with moddb.
+    Spawn Size and Squad Refill leave a squad that a quest, task or other mod spawns or holds at the size it was given.
+    Other things you will notice. Squad Refill stays safe when X-Ray reuses a wiped squad's id, and Log level now covers every system.
 
   Spawn Size
-    - Changed Spawn Size to raise only the squads a smart terrain respawns. A squad a task or mod spawns keeps the size it chose.
+    - Changed Spawn Size to raise only the squads a smart terrain respawns. A squad a task or other mod spawns keeps the size it chose.
 
-  Update check
-    - Added an update check. The mod asks GitHub for a newer release and shows it at the foot of the MCM page and in a daily PDA message.
-      Check for update on the Development page asks right away.
+  Squad Refill
+    - Changed Squad Refill to skip a squad a quest, task or other mod holds. That squad keeps the members it spawned with.
+    - Fixed Squad Refill to stay safe when X-Ray gives a wiped squad's id to another object during a pass.
 
   Development
-    - Fixed Log level skipping Smart Recipe, Squad Refill and Spawn Size, which always logged at Debug.
+    - Added an update check. The mod asks GitHub for a newer release and shows it at the foot of the MCM page and in a daily PDA message.
+      Check for update on the Development page asks right away.
+    - Fixed Log level to govern Smart Recipe, Squad Refill and Spawn Size as well.
 
 1.1.4
   Faster Spawn Size, the platform line in the engine log, and xlibs 1.9.0
