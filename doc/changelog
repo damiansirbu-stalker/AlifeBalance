@@ -1,4 +1,6 @@
-1.1.5-snapshot
+1.1.6-snapshot
+
+1.1.5
   Task mod compatibility, a safer Squad Refill and an update check
     The mod checks for a newer version on each launch and names it at the foot of the MCM page and in a daily PDA message, with moddb.
     Spawn Size and Squad Refill leave a squad that a quest, task or other mod spawns or holds at the size it was given.
