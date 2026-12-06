@@ -166,6 +166,10 @@ One 60s timer, one xslice job (`ab_refill`), two function patches in ab_spawn_si
 
 `BAND_FRAC`, `BAND_MIN`, `SWEEP_PER_TICK`, `MODEL_REFRESH_PASSES`, `MIN_PUSH_SEC` are fixed tuning constants with no MCM knob.
 
+`alifebalance.log` holds every logger of the mod: `AB.SBAL` (`ab_smart_balance`), `AB.SREC` (`ab_smart_recipe`), `AB.SIZE` (`ab_spawn_size`), `AB.RFIL` (`ab_squad_refill`),
+`AB.TEST` (`ab_test`) and the gate's `AlifeBalance`. `ab_smart_balance` sets each of them but `AB.TEST` to `log_level`, and `AB.TEST` keeps xlog's DEBUG default.
+A test run of `ab_test` writes its flow to a separate `test_<mod>_<stamp>.log`.
+
 ## Performance
 
 | Operation | Cost |
