@@ -5,4 +5,5 @@ MANIFEST = {
     version = "1.1.6-snapshot",
     xlibs   = "1.10.1",
     moddb   = "alifebalance",
+    mcm     = "ab/development",
 }

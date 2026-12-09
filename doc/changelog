@@ -1,4 +1,7 @@
 1.1.6-snapshot
+  Development
+    - Removed the daily PDA update message. A newer version still shows at the foot of the MCM page.
+    - Added Check for updates at launch, on by default. Turned off, the mod sends no update request, and Check for update still asks right away.
 
 1.1.5
   Task mod compatibility, a safer Squad Refill and an update check
