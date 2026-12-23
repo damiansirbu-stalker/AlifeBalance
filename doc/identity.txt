@@ -1,0 +1,4 @@
+summary   A-Life population balance for STALKER Anomaly, a feedback controller steering each map to its own declared numbers. Respawns pace to the deficit: wiped factions return first, crowded areas idle, every map keeps its shape. Realistic equilibrium, engine-native, performant, save-safe.
+motto     none  (Damian 2026-09-19)
+keywords  dynamic spawning, semi-elastic recovery, engine-native, engine-canon  (Damian 2026-09-19)
+essence   The engine already declares each map's population in its own spawner records. Balance regulates recovery toward that declared number and invents nothing.
