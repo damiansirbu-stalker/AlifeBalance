@@ -22,6 +22,7 @@ local function _try_raise(squad, spawn_smart)
     local strength = _spawn_size_cfg()
     if not strength or strength <= 0 then return end
     if not spawn_smart then return end
+    if ab_squad_refill.is_id_pressure() then return end
     local section = squad:section_name()
     local pool = ab_squad_refill.get_section_pool(section)
     if not pool then return end
