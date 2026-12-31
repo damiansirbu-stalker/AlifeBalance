@@ -3,6 +3,9 @@
     - Removed the daily PDA update message. A newer version still shows at the foot of the MCM page.
     - Added Check for updates at launch, on by default. Turned off, the mod sends no update request, and Check for update still asks right away.
 
+  MCM
+    - Fixed a changed MCM option taking effect only at the next change in the parts of the mod that react to it at once (needs xlibs 1.10.2).
+
 1.1.5
   Task mod compatibility, a safer Squad Refill and an update check
     The mod checks for a newer version on each launch and names it at the foot of the MCM page and in a daily PDA message, with moddb.
