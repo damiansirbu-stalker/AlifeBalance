@@ -10,14 +10,14 @@ The engine keeps owning the spawn itself, the recipes, squad selection, and budg
 
 Built on xlibs. `_ab_deps` asserts the minimum xlibs version on load.
 
-AlifeBalance modulates rates and counts the engine already owns, and never releases anything.
+AlifeBalance modulates rates and counts the engine already owns, and leaves every release to AlifeGuard.
 
 ## Invariants
 
 - **No steady-state per-frame work.** A throttled 60s timer or discrete engine events only. The refill drain frame-spreads a bounded batch via xslice and stops.
   Full rule: `doc/standards/stalker-code-standard.md`, Performance.
 - **Never a release.** Spawn Size and Squad Refill only add members, inside each section's own `npc_in_squad` range.
-- **Spawns delayed, never blocked.** Delays never leave more than `max_minutes` remaining, clamp age >= 0, skip fresh smarts, never write the `on_try_respawn` disable flag.
+- **Spawns delayed, still allowed.** Delays never leave more than `max_minutes` remaining, clamp age >= 0, skip fresh smarts, never write the `on_try_respawn` disable flag.
 - **Only the controllable population.** The slot ledger counts only spawner-owned squads. The starting population from `fill_start_position`, and event and mod spawns, are excluded.
   None of them set `respawn_point_id` (`sim_board.script:352` vs `smart_terrain.script:1720`). The mod neither boosts nor suppresses a population no lever can replace.
 - **Performance first.** Performance is the top priority and outranks features.

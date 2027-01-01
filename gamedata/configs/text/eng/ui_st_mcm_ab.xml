@@ -85,7 +85,7 @@
     </string>
 
     <string id="ui_mcm_ab_squad_refill_desc">
-        <text>Squad Refill repairs squads that lost members and fell below their own minimum size. Nothing in the game restores a weakened squad, and a lone survivor blocks its spawner's slot forever. The refill returns one member per pass, only while the squad is off-screen, only up to the squad's own configured minimum, and never in crowded areas. Fixed-roster and story squads are untouched.</text>
+        <text>Squad Refill repairs squads that lost members and fell below their own minimum size. Nothing in the game restores a weakened squad, and a lone survivor blocks its spawner's slot forever. The refill returns one member per pass, only while the squad is off-screen, only up to the squad's own configured minimum, and only away from crowded areas. Fixed-roster and story squads are untouched.</text>
     </string>
     <string id="ui_mcm_ab_squad_refill_refill">
         <text>Enable Squad Refill</text>

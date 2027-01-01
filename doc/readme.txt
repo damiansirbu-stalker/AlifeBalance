@@ -39,7 +39,7 @@ Collaborations:
 
 [ Hero image: alifebalance-hero.gif - each map recovers to its design ]
 
-My work is free and open source, ships in most modpacks, and integrates with established projects.
+My work is free and open source, comes in most modpacks, and integrates with established projects.
 An organized group copies my work, defames, impersonates and review-bombs me across platforms.
 You can help with a review, a rating, a proper bug report, or a coffee on Ko-fi: https://ko-fi.com/damiansirbu
 
@@ -79,9 +79,9 @@ Smart Balance:
     Vanilla A-Life still owns every spawn.
 
   Important:
-    Smart Balance never blocks a spawn and never removes an NPC.
+    Smart Balance only delays a spawn and leaves every NPC in place.
     The pacing shifts a timestamp the engine was always going to read on its next alife update.
-    Spawn Size and Squad Refill only add members inside a squad's own configured range, never beyond it.
+    Spawn Size and Squad Refill only add members up to a squad's own configured maximum.
     Populations the spawners do not own are neither boosted nor suppressed. Those are the starting population, and event and mod spawns.
     The engine still owns spawning, recipes, squad selection, and budget caps.
 
@@ -122,14 +122,14 @@ A newer version shows at the foot of its MCM page. Check for updates at launch i
 GitHub sees your IP address and the names of the mods it checks. Each request carries only the mod's name and the word xlibs, with no save data, settings or player name.
 
 Compatibility:
-Depends only on xlibs. Install and uninstall mid-save work. Tested: Anomaly 1.5.3, GAMMA, EFP, Zona, Forgotten Zone.
+Needs xlibs only. Add or remove mid-save. Tested: Anomaly 1.5.3, GAMMA, EFP, Zona, Forgotten Zone.
 Avoid:
 - Squad Filler - it tops up the same squads Squad Refill repairs, to a flat size of 2, and ignores the size each squad is configured with in its own section.
 - Warfare, old or new - Smart Balance steers population back to each map's declared design, while Warfare drives attrition and territory swings, so the two pull it in opposite directions.
 Coexists:
 - ZCP - shares the cooldown field and spawner records, so the two compose: ZCP picks the species and squad sizes, Smart Balance counts declared slots against them.
 - Night Mutants, Nocturnal Mutants - their squads spawn outside the spawner ledger, so Smart Balance neither boosts nor suppresses the squads they add at night.
-Everything else coexists, as long as it extends X-Ray and Anomaly and never overrides them.
+Everything else coexists, as long as it extends X-Ray and Anomaly and leaves their files in place.
 
 How It Is Built:
 
@@ -151,7 +151,7 @@ Altogolik provided support, ideas, and source materials.
 
 Usage and License:
   Modpacks: allowed and encouraged. Keep the readme and license files.
-  Addons, patches, integrations: allowed. Credit "AlifeBalance by Damian Sirbu" visibly on your mod page.
+  Addons, patches and integrations are allowed with visible credit.
   Reproducing the implementation in other software: not allowed, even with credit.
   The full license is in the LICENSE file and on GitHub.
 

@@ -51,7 +51,7 @@
   Respawn Pacing
     - Changed Respawn Pacing from counting kills to a balance per map over the game's spawner records, which hold how many squads each spawner may keep against how many live.
       A depleted faction gets its respawn cooldowns advanced in proportion to the gap. A wiped faction returns at full speed, and a dented one gets a nudge.
-      An overgrown faction, and a spawner in a crowded area, gets its cooldowns delayed, never blocked. A healthy map is left alone.
+      An overgrown faction, and a spawner in a crowded area, gets its cooldowns delayed, and its spawns still happen. A healthy map is left alone.
     - Changed the balance target to follow territory changes from other mods, such as conquest and infestation. A captured smart terrain fills with its new owner.
     - Added a ceiling for delayed cooldowns. With the minimum cooldown floor, every correction stays inside a window you set.
     - Changed the advances to go only to spawners the game will fire. Disabled, unreachable, player-adjacent and level-restricted spawners are skipped, and so is every spawner during a wish for peace.
