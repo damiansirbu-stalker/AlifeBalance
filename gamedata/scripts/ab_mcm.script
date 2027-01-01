@@ -15,7 +15,6 @@ defaults = {
     update_check = true,
 }
 
-
 local _key_to_tab = {
     enabled             = "general",
     crowd_threshold     = "general",
@@ -38,30 +37,7 @@ local function build_path(key)
     return "ab/" .. tab .. "/" .. key
 end
 
-cfg, get_config, load_config = xmcm.create_config("ab", defaults, build_path)
-
--- Reset every MCM option to its default, save, reload, then close the dialog.
--- @src ui_mcm.script:1435: functor_ui gets the UI_MCM instance; functor gets nothing (GUI nil on fresh opens under MCM 1.7.2fix)
--- @src ui_mcm.script:949: close via On_Cancel; On_Discard's Reset_opt frees btn_reset_all mid-click and SEH-fires on some exe builds
-local function _apply_defaults(gui, msg)
-    local config = axr_main.config
-    for k, v in pairs(defaults) do
-        config:w_value("mcm", build_path(k), v)
-    end
-    config:save()
-    load_config()
-    if gui then
-        if gui.owner and gui.owner.SetMsg then
-            gui.owner:SetMsg(msg, 5)
-        end
-        if gui.On_Cancel then
-            gui:On_Cancel()
-        end
-    end
-    if db.actor then
-        news_manager.send_tip(db.actor, msg, nil, nil, 5000)
-    end
-end
+cfg, get_config, load_config, reset_config = xmcm.create_config("ab", defaults, build_path)
 
 local function _build_tab_header(desc_id)
     return {
@@ -79,7 +55,7 @@ local function _build_tab_group(desc_id, entries)
 end
 
 function btn_reset_all(gui)
-    _apply_defaults(gui, game.translate_string("st_ab_reset_all_done"))
+    reset_config(gui, game.translate_string("st_ab_reset_all_done"))
 end
 
 function on_mcm_load()

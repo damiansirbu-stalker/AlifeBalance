@@ -4,6 +4,7 @@
     - Added Check for updates at launch, on by default. Turned off, the mod sends no update request, and Check for update still asks right away.
 
   MCM
+    - Fixed Reset all being undone by the next Accept when an option was edited and left unapplied before it (needs xlibs 1.10.2).
     - Fixed a changed MCM option taking effect only at the next change in the parts of the mod that react to it at once (needs xlibs 1.10.2).
 
 1.1.5
