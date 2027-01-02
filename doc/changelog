@@ -1,4 +1,10 @@
 1.1.6-snapshot
+  Spawn Size
+    - Fixed squads with random members and no size line never growing at spawn. They now start from the 1 to 2 members vanilla spawns (needs xlibs 1.10.2).
+
+  Squad Refill
+    - Fixed the same squads never refilling (needs xlibs 1.10.2).
+
   Development
     - Removed the daily PDA update message. A newer version still shows at the foot of the MCM page.
     - Added Check for updates at launch, on by default. Turned off, the mod sends no update request, and Check for update still asks right away.
